@@ -129,6 +129,16 @@ class BasicTestCase(unittest.TestCase):
         w.register_death()
 
 
+    def test_instances_with_identical_masked_urls(self):
+        self.app.config['RQ_DASHBOARD_REDIS_URL'] = [
+            'redis://first@redis.example.com:6379',
+            'redis://second@redis.example.com:6379',
+        ]
+        with patch('rq_dashboard.web.from_url', return_value=(None, self.app.redis_conn)):
+            response = self.client.get('/1/view/queues')
+        self.assertRegex(response.data, rb'data-instance-number="1"\s+selected')
+        self.assertNotRegex(response.data, rb'data-instance-number="0"\s+selected')
+
     def test_instance_escaping(self):
         expected_redis_instance = "redis://***:***@redis.example.com:6379"
         self.assertEqual(

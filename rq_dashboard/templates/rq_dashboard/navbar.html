@@ -26,7 +26,7 @@
                 <div id="rq-instances-row">
                     <select {% if instance_list|length == 1 %} disabled {% endif %} id="rq-instances">
                         {% for instance in instance_list %}
-                        <option data-instance-number="{{ instance_list.index(instance) }}" {% if instance_list[current_instance] == instance %} selected {% endif %}>[{{ instance_list.index(instance) }}] {{ instance }}</option>
+                        <option data-instance-number="{{ loop.index0 }}" {% if current_instance == loop.index0 %} selected {% endif %}>[{{ loop.index0 }}] {{ instance }}</option>
                         {% endfor %}
                     </select>
                 </div>
